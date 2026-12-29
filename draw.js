@@ -19,7 +19,9 @@ function sized(cv){const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRa
 
 // ---------- the three pictures of the first page: one line that runs through all of them ----------
 const PICS={
-spoken(t){const p=person({x:-92,hair:'veil',veil:1,robe:1.3,mouth:sin(t*5)>-.2?'open':'smile',arms:[-.15,.1,.7,1.5],tilt:-.08},t),wave=[];
+spoken(t){const b=t*4.6,sb=sin(b),lA=Math.max(0,sb),lB=Math.max(0,-sb),up=.5+.5*sb,dn=1-up; // a man dancing to the sound: knees up in turn, arms pumping, head swaying
+  const p=person({x:-92,hair:'tuft',mouth:sin(t*2.3)>0?'open':'smile',legs:[-.2+lA*1.05,-.2+lA*.15,.2+lB*1.05,.12+lB*.1],up:Math.abs(sb)*3,
+   arms:[-(.9+.9*dn),-(1.4+1*dn),1.2+.9*up,1.7+.8*up],tilt:sb*.16,lean:sin(b/2)*.07},t),wave=[];
  for(let x=-34;x<=250;x+=5){const u=(x+34)/284,env=sin(PI*u)**.8*(.62+.38*sin(x/31-t*2.2));wave.push([x,-env*(24+44*sin(x/5.2-t*7))])}
  const s=scene([p,{m:wave,x:[],b:[]}]);return s},
 grammar(t){const p=person({x:-104,hair:'tuft',arms:[-.2,.1,1.9,2.35],tilt:-.2},t),w=k=>sin(t*1.1+k)*2.2,S=[34+w(0),-232],N=[-22+w(.5),-184],V=[92+w(.8),-184],a=[-46+w(1),-134],b=[4+w(1.3),-134],v=[64+w(1.6),-134],o=[122+w(1.8),-134];
