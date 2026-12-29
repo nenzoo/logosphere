@@ -1,4 +1,4 @@
-// Fall Term Review: home page, lessons, exercises, review tests and progress.
+// Logosphere: home page, lessons, exercises, review tests and progress.
 const MOD=[
  {id:'spoken',name:'Spoken English',bg:'#f2a516',ink:'#3a0d16',mark:'#d98b00',ex:'#a34e00',pr:'#7d2440'},
  {id:'grammar',name:'Grammar III',bg:'#123b30',ink:'#a4e3b0',mark:'#2f7d63',ex:'#1a7a50',pr:'#14596e'},
@@ -98,8 +98,8 @@ function road(cv,marks){let x=0,to=0,mood='',until=0,t0=performance.now(),raf,la
  return{go(u,now){to=u;if(now)x=u;kick()},mood(m,ms=2200){mood=m;until=performance.now()+ms;kick()},mark(i){marks[i][1]=1;kick()}}}
 
 // ---------- first page ----------
-function home(){document.body.className='home';document.title='Fall Term Review';document.body.style.removeProperty('--m');
- head.innerHTML='<img src="logo.png" width="341" height="322" alt="École Normale Supérieure"><div><h1>Fall Term Review</h1><p>Prof. Anass Ajouaou</p></div>';
+function home(){document.body.className='home';document.title='Logosphere';document.body.style.removeProperty('--m');
+ head.innerHTML='<img src="logo.png" width="341" height="322" alt="École Normale Supérieure"><div><h1>Logosphere</h1><p>Prof. Anass Ajouaou</p></div>';
  main.innerHTML=MOD.map(m=>{const n=L(m.id).length,d=passed(m.id),c=current(m.id),s=st8(m.id),fresh=!d&&!s.max[0];const nx=c<0?(s.review?'You have finished this course.':'All lessons passed. The review test is open.'):`${fresh?'Begin with':'Go on with'} lesson ${c+1}, ${esc(L(m.id)[c].title)}`;
   return `<section class="panel" style="--b:${m.bg};--i:${m.ink}"><div class="pic"><canvas data-m="${m.id}" aria-hidden="true"></canvas></div><div class="in"><h2><a href="#${m.id}">${m.name}</a></h2><p class="next">${nx}</p>
   <svg viewBox="0 0 100 10" preserveAspectRatio="none" role="img" aria-label="${d} of ${n} lessons passed"><path d="M0 5C16 2 30 8 50 5S84 3 100 5" fill="none" stroke="${m.ink}" stroke-opacity=".45" stroke-width="1.5" vector-effect="non-scaling-stroke"/>${d?`<path d="M0 5C16 2 30 8 50 5S84 3 100 5" fill="none" stroke="${m.ink}" stroke-width="6" vector-effect="non-scaling-stroke" clip-path="inset(-20px ${100-d/n*100}% -20px 0)" />`:''}</svg>
@@ -112,8 +112,8 @@ function home(){document.body.className='home';document.title='Fall Term Review'
  raf=requestAnimationFrame(draw);const re=()=>calm&&requestAnimationFrame(draw);addEventListener('resize',re);document.fonts&&document.fonts.ready.then(re);stop=()=>{cancelAnimationFrame(raf);removeEventListener('resize',re);stop=()=>{}}}
 
 // ---------- pages of a course ----------
-function page(m,title){document.body.className='page';for(const [k,v] of [['--m',m.mark],['--ex',m.ex],['--pr',m.pr]])document.body.style.setProperty(k,v);document.title=title+' · Fall Term Review';
- head.innerHTML=`<a href="#home" aria-label="Fall Term Review, first page"><img src="logo.png" width="341" height="322" alt="École Normale Supérieure"></a><a class="wide" href="#home">Fall Term Review</a><a href="#${m.id}-contents">${m.name}, contents</a>`;main.innerHTML=''}
+function page(m,title){document.body.className='page';for(const [k,v] of [['--m',m.mark],['--ex',m.ex],['--pr',m.pr]])document.body.style.setProperty(k,v);document.title=title+' · Logosphere';
+ head.innerHTML=`<a href="#home" aria-label="Logosphere, first page"><img src="logo.png" width="341" height="322" alt="École Normale Supérieure"></a><a class="wide" href="#home">Logosphere</a><a href="#${m.id}-contents">${m.name}, contents</a>`;main.innerHTML=''}
 function contents(m){page(m,m.name);const s=st8(m.id),all=L(m.id),d=passed(m.id);main.append(el('h1','',m.name),el('p','',`${d} of ${all.length} lessons passed. A lesson opens when you have passed the one before it.${d?` Your score so far is ${score(m.id).now}%.`:''}`),el('p','who',`You are studying as ${esc(S.name)}. <a href="#name">Not you?</a>`));
  const ul=el('ol','list');all.forEach((l,i)=>{const ok=s.done[i],op=isOpen(m.id,i),b=`<span>${i+1}</span><span><b>${esc(l.title)}</b><i>${op?esc(l.goal):'Pass lesson '+i+' first.'}</i></span>${ok?TICK.replace('class="tick"','').replace('"right"','"passed"'):''}`;ul.append(el('li','',op?`<a href="#${m.id}-${i+1}">${b}</a>`:`<span class="l">${b}</span>`))});
  const cm=canMix(m.id),mp=`<span></span><span><b>Mixed practice</b><i>${cm?'Ten questions from the lessons you have passed.':'Opens when you have passed two lessons.'}</i></span>`;ul.append(el('li','',cm?`<a href="#${m.id}-practice">${mp}</a>`:`<span class="l">${mp}</span>`));
@@ -225,7 +225,7 @@ async function drawBadge(cv,m,W=1080,H=1350){const s=st8(m.id).review,r=score(m.
  const wide=W>H*1.15,z=wide?Math.min(W/2/1000,H/760):Math.min(W/1080,H/1350),ox=(W-1080*z)/2,gap=wide?0:(H-1350*z)/4,at=(x,y,q)=>c.setTransform(q,0,0,q,x,y);
  const zt=wide?Math.min(W/2/820,H/800):z,rx=W*.735-540*zt,ry=(H-690*zt)/2;
  if(wide)at(rx,ry-38*zt,zt);else at(ox,gap,z);
- if(logo.naturalWidth)c.drawImage(logo,472,40,136,128);text('Fall Term Review',212,36,1);text(m.name,284,60);
+ if(logo.naturalWidth)c.drawImage(logo,472,40,136,128);text('Logosphere',212,36,1);text(m.name,284,60);
  if(wide)at(W*.27-540*z,H/2-600*z,z);else at(ox,gap*2,z);
  // each course has its own shape: a voice, a tree, a magnifying glass
  let cx=540,cy=600;
@@ -255,8 +255,8 @@ function result(m){page(m,'Your result');const r=score(m.id),rk=rank(r.pc),msg=e
  const row2=el('div','row'),a=el('a','quiet','To the first page');a.href='#home';row2.append(a,btn('quiet','Take the review test again',()=>{delete st8(m.id).review;save();review(m);scrollTo(0,0)}));main.append(row2,el('p','small','The percentage counts every question in the lessons, the exercises and the review test. A question you missed counts as wrong until you get it right in the mixed practice. If you take the review test again, your new answers count.'))}
 
 // ---------- the student's name. Each name on a device has its own progress ----------
-function naming(m,after){const had=S.name;document.body.className='page';document.title='Your name · Fall Term Review';if(m)for(const [k,v] of [['--m',m.mark],['--ex',m.ex],['--pr',m.pr]])document.body.style.setProperty(k,v);
- head.innerHTML='<a href="#home" aria-label="Fall Term Review, first page"><img src="logo.png" width="341" height="322" alt="École Normale Supérieure"></a><a href="#home">Fall Term Review</a>';main.innerHTML='';
+function naming(m,after){const had=S.name;document.body.className='page';document.title='Your name · Logosphere';if(m)for(const [k,v] of [['--m',m.mark],['--ex',m.ex],['--pr',m.pr]])document.body.style.setProperty(k,v);
+ head.innerHTML='<a href="#home" aria-label="Logosphere, first page"><img src="logo.png" width="341" height="322" alt="École Normale Supérieure"></a><a href="#home">Logosphere</a>';main.innerHTML='';
  const i=el('input'),msg=el('p','why'),lb=el('label','','Your name');lb.htmlFor=i.id='nm';lb.className='sr';msg.setAttribute('role','status');i.maxLength=26;i.autocomplete='name';i.placeholder='Your name';
  const go=fix=>{const n=i.value.replace(/\s+/g,' ').trim();if(!n)return msg.textContent='Kteb Smitek o Baraka mn lbssala.';if(!setName(n,fix))return msg.textContent='Someone already uses this name on this device. Write another one.';after()};i.onkeydown=e=>{if(e.key==='Enter')go()};
  main.append(el('h1','',had?'Who is studying now?':'Chno smit zin ?'),el('p','','Your progress is saved under your name, and your name will be on your badge at the end. If you have studied on this device before, write the same name.'),lb,i,msg);
